@@ -1,12 +1,12 @@
-; Inno Setup 6 installer script for subtranslate
+; Inno Setup 6 installer script for TranIT
 ; Builds a clean per-user (or optional system-wide) Windows x64 installer.
 
-#define MyAppName "subtranslate"
+#define MyAppName "TranIT"
 #ifndef MyAppVersion
-  #define MyAppVersion "0.1.0"
+  #define MyAppVersion "1.0.0"
 #endif
-#define MyAppPublisher "subtranslate"
-#define MyAppExeName "subtranslate.exe"
+#define MyAppPublisher "TranIT"
+#define MyAppExeName "TranIT.exe"
 
 [Setup]
 AppId={{8E9A7412-4F55-43B1-9B19-6E07621B8D10}
@@ -18,8 +18,8 @@ DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 LicenseFile=..\LICENSE
 OutputDir=..\dist\release
-OutputBaseFilename=subtranslate-Setup-{#MyAppVersion}-x64
-SetupIconFile=subtranslate.ico
+OutputBaseFilename=TranIT-Setup-{#MyAppVersion}-x64
+SetupIconFile=TranIT.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/max
 SolidCompression=yes
@@ -35,10 +35,10 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
-Name: "addtopath"; Description: "Add subtranslate CLI to user PATH"; GroupDescription: "Command line:"; Flags: unchecked
+Name: "addtopath"; Description: "Add TranIT CLI to user PATH"; GroupDescription: "Command line:"; Flags: unchecked
 
 [Files]
-Source: "..\dist\subtranslate\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\TranIT\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

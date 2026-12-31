@@ -7,7 +7,7 @@ from PyInstaller.utils.hooks import collect_all
 ROOT = Path(SPECPATH).resolve().parent
 SRC = ROOT / "src"
 STATIC = SRC / "subtranslate" / "static"
-ICON = ROOT / "packaging" / "subtranslate.ico"
+ICON = ROOT / "packaging" / "TranIT.ico"
 
 wv_datas, wv_bins, wv_hidden = collect_all("webview")
 pn_datas, pn_bins, pn_hidden = collect_all("pythonnet")
@@ -73,7 +73,7 @@ a_cli = Analysis(
     noarchive=False,
 )
 
-MERGE((a_gui, "subtranslate", "subtranslate"), (a_cli, "subtranslate-cli", "subtranslate-cli"))
+MERGE((a_gui, "TranIT", "TranIT"), (a_cli, "TranIT-cli", "TranIT-cli"))
 
 pyz_gui = PYZ(a_gui.pure)
 exe_gui = EXE(
@@ -81,7 +81,7 @@ exe_gui = EXE(
     a_gui.scripts,
     [],
     exclude_binaries=True,
-    name="subtranslate",
+    name="TranIT",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -96,7 +96,7 @@ exe_cli = EXE(
     a_cli.scripts,
     [],
     exclude_binaries=True,
-    name="subtranslate-cli",
+    name="TranIT-cli",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -114,5 +114,5 @@ coll = COLLECT(
     a_cli.datas,
     strip=False,
     upx=False,
-    name="subtranslate",
+    name="TranIT",
 )

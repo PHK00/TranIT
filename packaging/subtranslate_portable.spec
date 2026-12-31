@@ -7,7 +7,7 @@ from PyInstaller.utils.hooks import collect_all
 ROOT = Path(SPECPATH).resolve().parent
 SRC = ROOT / "src"
 STATIC = SRC / "subtranslate" / "static"
-ICON = ROOT / "packaging" / "subtranslate.ico"
+ICON = ROOT / "packaging" / "TranIT.ico"
 
 wv_datas, wv_bins, wv_hidden = collect_all("webview")
 pn_datas, pn_bins, pn_hidden = collect_all("pythonnet")
@@ -65,7 +65,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="subtranslate-portable",
+    name="TranIT-portable",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

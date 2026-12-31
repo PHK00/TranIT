@@ -62,7 +62,7 @@ def resolve_runtime_settings(
             or "portable" in exe_path.stem.casefold()
         )
         if is_portable:
-            root = exe_dir if (exe_dir / "portable.marker").exists() else (exe_dir / "subtranslate_data")
+            root = exe_dir if (exe_dir / "portable.marker").exists() else (exe_dir / "TranIT_data")
             root.mkdir(parents=True, exist_ok=True)
             return WebSettings(
                 config_path=root / "api_config.env",
@@ -72,8 +72,8 @@ def resolve_runtime_settings(
                 mode="portable",
             )
 
-        local_app = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")) / "subtranslate"
-        docs_out = Path.home() / "Documents" / "subtranslate" / "output"
+        local_app = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")) / "TranIT"
+        docs_out = Path.home() / "Documents" / "TranIT" / "output"
         local_app.mkdir(parents=True, exist_ok=True)
         docs_out.mkdir(parents=True, exist_ok=True)
         return WebSettings(
@@ -145,7 +145,7 @@ def _apply_windows_dark_titlebar() -> None:
     try:
         import ctypes
 
-        hwnd = ctypes.windll.user32.FindWindowW(None, "subtranslate")
+        hwnd = ctypes.windll.user32.FindWindowW(None, "TranIT")
         if hwnd:
             dark = ctypes.c_int(1)
             # DWMWA_USE_IMMERSIVE_DARK_MODE = 20 (Win 10 2004+ & Win 11)
@@ -213,7 +213,7 @@ def launch_desktop(
             import webview  # type: ignore[import-untyped]
 
             window = webview.create_window(
-                "subtranslate",
+                "TranIT",
                 url=url,
                 width=1380,
                 height=880,
@@ -276,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
 
         return cli_main(raw_args)
 
-    parser = argparse.ArgumentParser(prog="subtranslate", description="subtranslate desktop workbench")
+    parser = argparse.ArgumentParser(prog="TranIT", description="TranIT desktop subtitle translation workbench")
     parser.add_argument("--portable", action="store_true", help="Store config, shows, cache, and outputs beside the executable")
     parser.add_argument("--data-dir", type=Path, help="Explicit directory for config, shows, cache, and outputs")
     parser.add_argument("--port", type=int, default=0, help="Localhost port (default: automatic free port)")

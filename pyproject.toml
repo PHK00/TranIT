@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "subtranslate"
-version = "0.1.0"
-description = "Cost-optimized, glossary-consistent LLM subtitle translator for series and episodes"
+version = "1.0.0"
+description = "TranIT — Cost-optimized, glossary- and pronoun-consistent LLM subtitle translator for series"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -24,6 +24,8 @@ faces = ["facenet-pytorch>=2.5.3,<2.6.0", "Pillow>=10.0.0", "numpy>=1.26.0"]
 dev = ["pytest>=8.0.0"]
 
 [project.scripts]
+tranit = "subtranslate.desktop:main"
+tranit-cli = "subtranslate.cli:main"
 subtranslate = "subtranslate.cli:main"
 subtranslate-app = "subtranslate.desktop:main"
 

@@ -32,6 +32,7 @@ dataset_chunks/
 .venv/
 .build_venv/
 venv/
+TranIT_data/
 subtranslate_data/
 __pycache__/
 *.py[cod]

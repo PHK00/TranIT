@@ -473,7 +473,7 @@ def create_app(
 ) -> FastAPI:
     """Build the FastAPI application for the local subtranslate workbench."""
     cfg = settings or WebSettings()
-    app = FastAPI(title="subtranslate", version=__version__, docs_url="/api/docs", redoc_url=None)
+    app = FastAPI(title="TranIT", version=__version__, docs_url="/api/docs", redoc_url=None)
     jobs: dict[str, JobRecord] = {}
     app.state.jobs = jobs
     jobs_lock = threading.Lock()
@@ -1194,7 +1194,7 @@ def run_server(
     )
     app = create_app(settings)
     url = f"http://{host}:{port}"
-    print(f"subtranslate workbench running at {url}")
+    print(f"TranIT workbench running at {url}")
     if open_browser and host in {"127.0.0.1", "localhost"}:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     uvicorn.run(app, host=host, port=port, log_level="warning")

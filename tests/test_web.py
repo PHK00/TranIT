@@ -156,7 +156,7 @@ class WebWorkbenchTests(unittest.TestCase):
     def test_static_ui_and_health(self) -> None:
         r_idx = requests.get(f"{self.base}/", timeout=2)
         self.assertEqual(r_idx.status_code, 200)
-        self.assertIn("subtranslate", r_idx.text)
+        self.assertIn("TranIT", r_idx.text)
         self.assertIn("Cue spotting sheet", r_idx.text)
 
         r_css = requests.get(f"{self.base}/static/styles.css", timeout=2)

@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
-    Build subtranslate Windows desktop deliverables:
-      1. Standalone single-file portable EXE (dist/release/subtranslate-<ver>-portable-x64.exe)
-      2. Fast-boot portable ZIP with portable.marker (dist/release/subtranslate-<ver>-portable-x64.zip)
-      3. Windows Installer EXE via Inno Setup 6 (dist/release/subtranslate-Setup-<ver>-x64.exe)
+    Build TranIT Windows desktop deliverables:
+      1. Standalone single-file portable EXE (dist/release/TranIT-<ver>-portable-x64.exe)
+      2. Fast-boot portable ZIP with portable.marker (dist/release/TranIT-<ver>-portable-x64.zip)
+      3. Windows Installer EXE via Inno Setup 6 (dist/release/TranIT-Setup-<ver>-x64.exe)
 #>
 param(
-    [string]$Version = "0.1.0",
+    [string]$Version = "1.0.0",
     [string]$PythonExe = "python",
     [switch]$SkipInstaller
 )
@@ -17,30 +17,30 @@ Push-Location $RepoRoot
 
 try {
     $ReleaseDir = Join-Path $RepoRoot "dist\release"
+    if (Test-Path $ReleaseDir) { Remove-Item -Recurse -Force $ReleaseDir }
     New-Item -ItemType Directory -Force -Path $ReleaseDir | Out-Null
 
-    Write-Host "==> Generating app icon..."
+    Write-Host "==> Preparing TranIT app icon..."
     & $PythonExe (Join-Path $RepoRoot "packaging\generate_icon.py")
-    if ($LASTEXITCODE -ne 0) { throw "Icon generation failed" }
+    if ($LASTEXITCODE -ne 0) { throw "Icon preparation failed" }
 
-    Write-Host "==> Building onedir desktop + CLI bundle..."
+    Write-Host "==> Building onedir TranIT desktop + CLI bundle..."
     & $PythonExe -m PyInstaller --noconfirm --clean (Join-Path $RepoRoot "packaging\subtranslate_app.spec")
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller onedir build failed" }
 
     Write-Host "==> Packaging fast-boot portable ZIP..."
     $PortableStage = Join-Path $RepoRoot "build\portable_stage"
     if (Test-Path $PortableStage) { Remove-Item -Recurse -Force $PortableStage }
-    Copy-Item -Recurse -Force (Join-Path $RepoRoot "dist\subtranslate") $PortableStage
-    Set-Content -Path (Join-Path $PortableStage "portable.marker") -Value "Portable mode enabled. Keep this file beside subtranslate.exe."
-    $PortableZip = Join-Path $ReleaseDir "subtranslate-$Version-portable-x64.zip"
-    if (Test-Path $PortableZip) { Remove-Item -Force $PortableZip }
+    Copy-Item -Recurse -Force (Join-Path $RepoRoot "dist\TranIT") $PortableStage
+    Set-Content -Path (Join-Path $PortableStage "portable.marker") -Value "Portable mode enabled. Keep this file beside TranIT.exe."
+    $PortableZip = Join-Path $ReleaseDir "TranIT-$Version-portable-x64.zip"
     Compress-Archive -Path (Join-Path $PortableStage "*") -DestinationPath $PortableZip -CompressionLevel Optimal
 
     Write-Host "==> Building standalone single-file portable EXE..."
     & $PythonExe -m PyInstaller --noconfirm --clean (Join-Path $RepoRoot "packaging\subtranslate_portable.spec")
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller onefile build failed" }
-    $BuiltOnefile = Join-Path $RepoRoot "dist\subtranslate-portable.exe"
-    $FinalOnefile = Join-Path $ReleaseDir "subtranslate-$Version-portable-x64.exe"
+    $BuiltOnefile = Join-Path $RepoRoot "dist\TranIT-portable.exe"
+    $FinalOnefile = Join-Path $ReleaseDir "TranIT-$Version-portable-x64.exe"
     Copy-Item -Force $BuiltOnefile $FinalOnefile
 
     if (-not $SkipInstaller) {
@@ -64,7 +64,7 @@ try {
     }
 
     Write-Host ""
-    Write-Host "==> Built Windows release artifacts:"
+    Write-Host "==> Built TranIT Windows release artifacts:"
     Get-ChildItem $ReleaseDir | Select-Object Name, @{Name="SizeMB";Expression={[math]::Round($_.Length / 1MB, 2)}} | Format-Table -AutoSize
 }
 finally {

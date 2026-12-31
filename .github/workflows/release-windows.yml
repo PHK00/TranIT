@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version (e.g. 0.1.0)"
+        description: "Release version (e.g. 1.0.0)"
         required: false
-        default: "0.1.0"
+        default: "1.0.0"
 
 permissions:
   contents: write
@@ -41,13 +41,13 @@ jobs:
       - name: Build portable EXE, portable ZIP, and Windows Installer
         shell: pwsh
         run: |
-          $ver = if ($env:GITHUB_REF_NAME -match '^v(.+)$') { $Matches[1] } else { "${{ inputs.version || '0.1.0' }}" }
+          $ver = if ($env:GITHUB_REF_NAME -match '^v(.+)$') { $Matches[1] } else { "${{ inputs.version || '1.0.0' }}" }
           .\packaging\build_windows.ps1 -Version $ver
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: subtranslate-windows-x64
+          name: TranIT-windows-x64
           path: dist/release/*
 
       - name: Publish GitHub Release on tag push

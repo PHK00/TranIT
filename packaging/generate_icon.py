@@ -1,4 +1,4 @@
-"""Generate the flat studio subtranslate icon (ICO + PNG) without glows or gradients."""
+"""Build the multi-size Windows TranIT.ico and UI icon from packaging/TranIT.png."""
 
 from __future__ import annotations
 
@@ -7,71 +7,62 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 
-def draw_icon(size: int = 256) -> Image.Image:
-    """Draw the subtranslate flat subtitle-frame glyph on a matte graphite tile."""
-    # Draw at 4x supersampling and downsample with Lanczos for razor-sharp edges
-    scale = 4
-    s = size * scale
-    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
+def _apply_rounded_mask(img: Image.Image, radius_ratio: float = 0.22) -> Image.Image:
+    rgba = img.convert("RGBA")
+    size = min(rgba.size)
+    if rgba.width != rgba.height:
+        left = (rgba.width - size) // 2
+        top = (rgba.height - size) // 2
+        rgba = rgba.crop((left, top, left + size, top + size))
+    rgba = rgba.resize((512, 512), Image.Resampling.LANCZOS)
 
-    # Outer matte tile (#141415) with quiet hairline border
-    pad = int(s * 0.05)
-    radius = int(s * 0.20)
-    draw.rounded_rectangle(
-        [pad, pad, s - pad, s - pad],
-        radius=radius,
-        fill=(20, 20, 21, 255),
-        outline=(56, 56, 60, 255),
-        width=max(2, int(s * 0.018)),
+    mask = Image.new("L", (512, 512), 0)
+    draw = ImageDraw.Draw(mask)
+    pad = 16
+    r = int(512 * radius_ratio)
+    draw.rounded_rectangle([pad, pad, 512 - pad, 512 - pad], radius=r, fill=255)
+
+    out = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    out.paste(rgba, (0, 0), mask)
+
+    # Subtle hairline rim matching the graphite UI ramp
+    rim = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    rim_draw = ImageDraw.Draw(rim)
+    rim_draw.rounded_rectangle(
+        [pad, pad, 512 - pad, 512 - pad],
+        radius=r,
+        outline=(237, 237, 237, 36),
+        width=4,
     )
-
-    # Inner subtitle frame outline (#ededed)
-    fx0 = int(s * 0.20)
-    fy0 = int(s * 0.25)
-    fx1 = int(s * 0.80)
-    fy1 = int(s * 0.75)
-    stroke = max(4, int(s * 0.045))
-    draw.rounded_rectangle(
-        [fx0, fy0, fx1, fy1],
-        radius=int(s * 0.07),
-        fill=(25, 25, 27, 255),
-        outline=(237, 237, 237, 255),
-        width=stroke,
-    )
-
-    # Line 1: muted cue bar (#a1a1a6)
-    bar_h = max(4, int(s * 0.055))
-    b1_y = int(s * 0.50)
-    draw.rounded_rectangle(
-        [int(s * 0.30), b1_y, int(s * 0.70), b1_y + bar_h],
-        radius=bar_h // 2,
-        fill=(161, 161, 166, 255),
-    )
-
-    # Line 2: tungsten-amber accent cue bar (#d99b43)
-    b2_y = int(s * 0.61)
-    draw.rounded_rectangle(
-        [int(s * 0.30), b2_y, int(s * 0.58), b2_y + bar_h],
-        radius=bar_h // 2,
-        fill=(217, 155, 67, 255),
-    )
-
-    return img.resize((size, size), Image.Resampling.LANCZOS)
+    out = Image.alpha_composite(out, rim)
+    return out
 
 
 def main() -> None:
-    out_dir = Path(__file__).resolve().parent
-    base = draw_icon(256)
-    png_path = out_dir / "subtranslate.png"
-    ico_path = out_dir / "subtranslate.ico"
-    base.save(png_path, format="PNG")
-    base.save(
+    pkg_dir = Path(__file__).resolve().parent
+    repo_root = pkg_dir.parent
+    src_png = pkg_dir / "TranIT.png"
+    ico_path = pkg_dir / "TranIT.ico"
+    ui_icon_path = repo_root / "src" / "subtranslate" / "static" / "icon.png"
+
+    if not src_png.exists():
+        raise FileNotFoundError(f"Missing mascot artwork: {src_png}")
+
+    raw = Image.open(src_png)
+    rounded = _apply_rounded_mask(raw)
+
+    # Save multi-size Windows .ico (16px up to 256px)
+    rounded_256 = rounded.resize((256, 256), Image.Resampling.LANCZOS)
+    rounded_256.save(
         ico_path,
         format="ICO",
         sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
     )
-    print(f"Generated {ico_path} and {png_path}")
+
+    # Save crisp 64x64 UI sidebar/favicon PNG
+    ui_icon_path.parent.mkdir(parents=True, exist_ok=True)
+    rounded.resize((64, 64), Image.Resampling.LANCZOS).save(ui_icon_path, format="PNG")
+    print(f"Generated {ico_path} and {ui_icon_path}")
 
 
 if __name__ == "__main__":
