@@ -1,0 +1,43 @@
+# Secrets & local API configs
+.env
+api_config.env
+*.env
+!.env.example
+
+# Caches, logs, locks, and runtime artifacts
+.cache/
+*.log
+*.lock
+*.bak
+*_failed_*.json
+pass0_failed_response.json
+worker_failed_*.json
+
+# User data, media, models, and generated outputs
+shows/
+output/
+models/
+dataset_chunks/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+*.wav
+*.mp3
+*.exe
+*.onnx
+
+# Python build/test artifacts
+.venv/
+.build_venv/
+venv/
+subtranslate_data/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

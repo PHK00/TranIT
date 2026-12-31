@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtranslate"
+version = "0.1.0"
+description = "Cost-optimized, glossary-consistent LLM subtitle translator for series and episodes"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+ui = ["fastapi>=0.111.0", "uvicorn>=0.30.0"]
+desktop = ["fastapi>=0.111.0", "uvicorn>=0.30.0", "pywebview>=5.1"]
+media = ["scenedetect>=0.6.4", "Pillow>=10.0.0"]
+asr = ["faster-whisper>=1.0.0", "numpy>=1.26.0"]
+faces = ["facenet-pytorch>=2.5.3,<2.6.0", "Pillow>=10.0.0", "numpy>=1.26.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+subtranslate = "subtranslate.cli:main"
+subtranslate-app = "subtranslate.desktop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+subtranslate = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
