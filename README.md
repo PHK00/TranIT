@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://phk00.github.io/TranIT/"><strong>Website</strong></a> ·
   <a href="https://github.com/PHK00/TranIT/releases/latest"><strong>Download Windows Installer &amp; Portable EXE (v1.0.0)</strong></a>
 </p>
 
@@ -18,15 +19,27 @@
 
 ## Interface Overview
 
-### Locked Cross-Episode Glossary & Pronouns
+### Locked Cross-Episode Glossary & Pair Pronouns
 Lock character, place, faction, title, and term spellings plus gender, self-pronouns, polite particles, and directional speaker-to-listener rules across every episode of a series.
 
 ![TranIT Glossary and Pronouns](docs/screenshots/glossary.png)
+
+![TranIT Pair Pronouns and Relationships](docs/screenshots/relationships.png)
+
+### Show Rules & Verbatim Custom Instructions
+Configure per-show naming style (`Transliterate`, `English`, `Keep original`, `Custom`) and verbatim custom rules without comma splitting.
+
+![TranIT Show Rules](docs/screenshots/rules.png)
 
 ### Live Token, Prompt-Cache & Cost Telemetry
 Track real API calls, cached vs. uncached input tokens, model shares, and measured cost savings from the built-in usage log.
 
 ![TranIT Usage and Cost Telemetry](docs/screenshots/usage.png)
+
+### Provider Pool, Storage Paths & Legacy Importer
+Configure masked OpenAI-compatible API keys, token pricing, and one-click migration from legacy `translating.py` show folders.
+
+![TranIT Provider and Setup](docs/screenshots/settings.png)
 
 ---
 

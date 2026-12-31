@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TranIT — Series subtitle translation workbench for Windows</title>
+  <meta name="description" content="Translate TV dramas, anime, and multi-episode series without character name or pronoun drift. ~95% lower LLM API cost, cross-episode glossary locking, and storyboard vision inside one standalone Windows app.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <!-- Sticky Navbar (64px) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#top">
+        <img src="assets/icon.png" width="24" height="24" alt="TranIT mascot">
+        <span class="nav-brand-name">TranIT</span>
+        <span class="mono-muted">v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#showcase">Workbench</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-text-link" href="https://github.com/PHK00/TranIT" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn-primary btn-sm" href="https://github.com/PHK00/TranIT/releases/download/v1.0.0/TranIT-Setup-1.0.0-x64.exe">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-copy">
+            <h1 class="hero-title">Translate a full series without name or pronoun drift</h1>
+            <p class="hero-sub">TranIT runs a 3-pass cached LLM pipeline that locks character spellings, speaker-to-listener pronouns, and user rules across episodes inside one self-contained Windows app</p>
+
+            <div class="hero-ctas">
+              <a class="btn-primary btn-lg" href="https://github.com/PHK00/TranIT/releases/download/v1.0.0/TranIT-Setup-1.0.0-x64.exe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Download installer</span>
+                <span class="btn-size">35.2 MB</span>
+              </a>
+              <a class="btn-secondary btn-lg" href="https://github.com/PHK00/TranIT/releases/download/v1.0.0/TranIT-1.0.0-portable-x64.exe">
+                <span>Portable .exe</span>
+                <span class="btn-size">30.3 MB</span>
+              </a>
+            </div>
+
+            <div class="hero-footnote">Windows 10/11 x64 · Supports SRT, VTT, ASS/SSA · Any OpenAI-compatible API</div>
+          </div>
+
+          <!-- Signature Visual Moment: 3-Pass Translation Telemetry Deck -->
+          <div class="deck" aria-label="TranIT 3-pass pipeline telemetry overview">
+            <div class="deck-head">
+              <div class="deck-file">
+                <span class="signal-dot" aria-hidden="true"></span>
+                <span class="mono-primary">Sword.and.Silence.Ep01.srt</span>
+              </div>
+              <span class="mono-muted">620 cues · 33 calls · 70.3% cached</span>
+            </div>
+
+            <div class="deck-ruler" aria-hidden="true">
+              <span>Pass 0</span>
+              <span>B01</span>
+              <span>B02–11</span>
+              <span>B12–22</span>
+              <span>Pass 2</span>
+            </div>
+
+            <!-- Pass 0 Track -->
+            <div class="deck-track">
+              <div class="track-meta">
+                <span class="track-name">Pass 0</span>
+                <span class="track-sub">Glossary lock</span>
+              </div>
+              <div class="track-bar">
+                <div class="seg seg-accent" style="width: 100%">Full episode scan · Lock names, gender, pair pronouns</div>
+              </div>
+              <span class="track-val">1 call</span>
+            </div>
+
+            <div class="deck-divider">Static system prefix cached across batches · sticky key affinity</div>
+
+            <!-- Pass 1 Parallel Worker Tracks -->
+            <div class="deck-track">
+              <div class="track-meta">
+                <span class="track-name">Pass 1</span>
+                <span class="track-sub">30 cues/batch</span>
+              </div>
+              <div class="track-bar">
+                <div class="seg seg-neutral" style="width: 24%">Warmup</div>
+                <div class="seg seg-accent" style="width: 48%">Cached prefix hit</div>
+                <div class="seg seg-neutral" style="width: 28%">Scene-gap</div>
+              </div>
+              <span class="track-val">31 calls</span>
+            </div>
+
+            <div class="deck-track">
+              <div class="track-meta">
+                <span class="track-name">Vision</span>
+                <span class="track-sub">Optional MP4</span>
+              </div>
+              <div class="track-bar">
+                <div class="seg seg-subtle" style="width: 64%">6-tile cue-labeled storyboard sheet</div>
+                <div class="seg seg-neutral" style="width: 36%">~22x fewer tok</div>
+              </div>
+              <span class="track-val">1 / batch</span>
+            </div>
+
+            <div class="deck-track">
+              <div class="track-meta">
+                <span class="track-name">Pass 2</span>
+                <span class="track-sub">Consistency</span>
+              </div>
+              <div class="track-bar">
+                <div class="seg seg-subtle" style="width: 56%">0-cost normalize</div>
+                <div class="seg seg-accent" style="width: 44%">Surgical repair</div>
+              </div>
+              <span class="track-val">0–1 call</span>
+            </div>
+
+            <div class="deck-footer">
+              <div class="deck-kpi">
+                <span class="kpi-label">API call reduction</span>
+                <span class="kpi-val kpi-accent">16.0×</span>
+              </div>
+              <div class="deck-kpi">
+                <span class="kpi-label">Output density</span>
+                <span class="kpi-val">27 tok/cue</span>
+              </div>
+              <div class="deck-kpi">
+                <span class="kpi-label">Ep 1 cached rerun</span>
+                <span class="kpi-val">0 calls · 21ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-width Product Stage -->
+        <div class="product-stage">
+          <div class="stage-bar">
+            <span class="stage-title">Translate and Cue Spotting Sheet</span>
+            <span class="mono-muted">SMPTE timecodes · Live inline editing · Direct SRT, VTT, and ASS export</span>
+          </div>
+          <img class="stage-img" src="screenshots/translate.png" alt="TranIT Translate workbench with live Cue Spotting Sheet, SMPTE timecodes, and Burmese translation output" loading="eager">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Pipeline -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Built for multi-episode consistency</h2>
+            <p class="section-sub">Episode 1 locks character spellings and pair pronouns so Episode 2 through Episode 25 never drift</p>
+          </div>
+          <span class="mono-muted">01 · Pipeline</span>
+        </div>
+
+        <div class="lead-features">
+          <article class="feature-card">
+            <div class="feature-top">
+              <h3 class="card-title">Cross-episode name and pronoun locking</h3>
+              <span class="accent-tag">Ep 1 → Ep 25+ locked</span>
+            </div>
+            <p class="card-copy">Pass 0 reads the complete episode first, unifying aliases, native-script names, and OCR typos into one locked glossary file. Existing spellings are protected in code so later episodes cannot overwrite them, and any rejected variant moves into an automatic blocklist.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-top">
+              <h3 class="card-title">Static prefix caching and scene-gap batching</h3>
+              <span class="accent-tag">~95% lower API cost</span>
+            </div>
+            <p class="card-copy">Cues group by natural dialogue silence instead of cutting every two lines on camera shots. Instructions, rules, and the episode-scoped glossary sit in one unchanging system prefix paired with Batch 1 warmup and sticky key affinity so providers reuse cached prompt tokens.</p>
+          </article>
+        </div>
+
+        <div class="spec-grid-4">
+          <div class="spec-cell">
+            <h3 class="spec-title">Universal pronoun and politeness packs</h3>
+            <p class="spec-copy">Works for any target language, with built-in gender, hierarchy, and self-pronoun drift checks for Burmese, Thai, Japanese, Korean, Vietnamese, Chinese, Spanish, French, and German plus custom per-pair rules.</p>
+          </div>
+          <div class="spec-cell">
+            <h3 class="spec-title">6-tile storyboard speaker vision</h3>
+            <p class="spec-copy">Text-only runs need no video or FFmpeg. When you attach an episode video, TranIT stitches up to six cue-labeled frames into one compact JPEG sheet per batch for ~22× fewer vision tokens.</p>
+          </div>
+          <div class="spec-cell">
+            <h3 class="spec-title">Verbatim user rules and ASS protection</h3>
+            <p class="spec-copy">Custom instructions are stored line by line without comma-splitting and placed at top prompt priority. ASS/SSA override tags, positioning codes, comments, and vector drawings stay untouched.</p>
+          </div>
+          <div class="spec-cell">
+            <h3 class="spec-title">Zero-cost normalization and surgical repair</h3>
+            <p class="spec-copy">Pass 2 deterministically replaces forbidden spelling variants at zero token cost, then audits character names and pair pronouns so only drifted cues are ever sent for surgical repair.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Workbench Showcase -->
+    <section id="showcase" class="section section-raised">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Glossary control and cost telemetry</h2>
+            <p class="section-sub">Edit locked names, pair speech rules, and verify real prompt-cache savings inside the same desktop window</p>
+          </div>
+          <span class="mono-muted" id="showcase-meta">02 · Glossary and pronouns · Locked entities</span>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="Workbench screens">
+          <button type="button" class="tab-btn is-active" data-showcase="glossary" role="tab" aria-selected="true">Locked glossary</button>
+          <button type="button" class="tab-btn" data-showcase="relationships" role="tab" aria-selected="false">Pair pronouns</button>
+          <button type="button" class="tab-btn" data-showcase="rules" role="tab" aria-selected="false">Show rules</button>
+          <button type="button" class="tab-btn" data-showcase="usage" role="tab" aria-selected="false">Usage and cost</button>
+          <button type="button" class="tab-btn" data-showcase="settings" role="tab" aria-selected="false">Provider setup</button>
+        </div>
+
+        <div class="showcase-stage">
+          <img id="showcase-img-glossary" class="stage-img" src="screenshots/glossary.png" alt="TranIT Glossary manager showing locked Burmese character targets, Korean aliases, and blocked spellings">
+          <img id="showcase-img-relationships" class="stage-img" src="screenshots/relationships.png" alt="TranIT Relationships and pair pronouns table showing directional speaker-to-listener self pronouns, address terms, and informal bans" hidden>
+          <img id="showcase-img-rules" class="stage-img" src="screenshots/rules.png" alt="TranIT Show rules editor with proper-noun naming style and verbatim custom instructions" hidden>
+          <img id="showcase-img-usage" class="stage-img" src="screenshots/usage.png" alt="TranIT Usage and cost dashboard showing API calls, 70.3% prompt cache hit rate, daily stacked token chart, and model breakdown" hidden>
+          <img id="showcase-img-settings" class="stage-img" src="screenshots/settings.png" alt="TranIT Provider and setup screen with masked API keys, portable storage paths, and legacy show migration" hidden>
+        </div>
+
+        <div class="ui-gallery" aria-label="All TranIT UI screens">
+          <figure class="ui-card" data-showcase-pick="relationships" tabindex="0">
+            <img src="screenshots/relationships.png" alt="TranIT Pair pronouns screen" loading="lazy">
+            <figcaption>
+              <span class="ui-card-title">Relationships and pair pronouns</span>
+              <span class="mono-muted">Self · Address · Informal policy</span>
+            </figcaption>
+          </figure>
+          <figure class="ui-card" data-showcase-pick="rules" tabindex="0">
+            <img src="screenshots/rules.png" alt="TranIT Show rules screen" loading="lazy">
+            <figcaption>
+              <span class="ui-card-title">Show profile and custom rules</span>
+              <span class="mono-muted">Verbatim · Never comma-split</span>
+            </figcaption>
+          </figure>
+          <figure class="ui-card" data-showcase-pick="usage" tabindex="0">
+            <img src="screenshots/usage.png" alt="TranIT Usage and cost screen" loading="lazy">
+            <figcaption>
+              <span class="ui-card-title">Usage, cache hit rate, and cost</span>
+              <span class="mono-muted">Measured · .cache/usage.jsonl</span>
+            </figcaption>
+          </figure>
+          <figure class="ui-card" data-showcase-pick="settings" tabindex="0">
+            <img src="screenshots/settings.png" alt="TranIT Provider and setup screen" loading="lazy">
+            <figcaption>
+              <span class="ui-card-title">Provider pool and legacy import</span>
+              <span class="mono-muted">Masked keys · Portable or Installed</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Benchmarks -->
+    <section id="benchmarks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Measured efficiency against legacy script</h2>
+            <p class="section-sub">Benchmarked live on a 620-cue drama episode (Sword and Silence Ep 1 and Ep 2) on gemini-helium</p>
+          </div>
+          <span class="mono-muted">03 · Benchmarks</span>
+        </div>
+
+        <div class="bench-layout">
+          <div class="bench-main">
+            <div class="bench-tabs" role="tablist" aria-label="Benchmark views">
+              <button type="button" class="tab-btn is-active" data-bench="legacy" role="tab" aria-selected="true">Legacy vs. TranIT (620 cues)</button>
+              <button type="button" class="tab-btn" data-bench="vision" role="tab" aria-selected="false">Vision storyboard</button>
+              <button type="button" class="tab-btn" data-bench="scaling" role="tab" aria-selected="false">100-character series</button>
+            </div>
+
+            <!-- Panel 1: Legacy vs TranIT -->
+            <div class="bench-panel" id="bench-legacy">
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>API calls per episode</span>
+                  <span class="mono-accent">16.0× fewer</span>
+                </div>
+                <div class="bar-pair">
+                  <div class="bar-line"><span class="bar-tag">Legacy</span><div class="bar-track"><div class="bar-fill bar-muted" style="width: 100%"></div></div><span class="bar-num">528 calls</span></div>
+                  <div class="bar-line"><span class="bar-tag">TranIT</span><div class="bar-track"><div class="bar-fill bar-accent" style="width: 6.25%"></div></div><span class="bar-num">33 calls</span></div>
+                </div>
+              </div>
+
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Average worker prompt tokens</span>
+                  <span class="mono-accent">3.2× smaller</span>
+                </div>
+                <div class="bar-pair">
+                  <div class="bar-line"><span class="bar-tag">Legacy</span><div class="bar-track"><div class="bar-fill bar-muted" style="width: 100%"></div></div><span class="bar-num">10,719 tok</span></div>
+                  <div class="bar-line"><span class="bar-tag">TranIT</span><div class="bar-track"><div class="bar-fill bar-accent" style="width: 31.2%"></div></div><span class="bar-num">3,340 tok</span></div>
+                </div>
+              </div>
+
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Output tokens per cue</span>
+                  <span class="mono-accent">33.1× leaner</span>
+                </div>
+                <div class="bar-pair">
+                  <div class="bar-line"><span class="bar-tag">Legacy</span><div class="bar-track"><div class="bar-fill bar-muted" style="width: 100%"></div></div><span class="bar-num">893 tok/cue</span></div>
+                  <div class="bar-line"><span class="bar-tag">TranIT</span><div class="bar-track"><div class="bar-fill bar-accent" style="width: 3.1%"></div></div><span class="bar-num">27 tok/cue</span></div>
+                </div>
+              </div>
+
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Episode 1 rerun after Episode 2 adds new cast</span>
+                  <span class="mono-accent">0 API calls</span>
+                </div>
+                <div class="bar-pair">
+                  <div class="bar-line"><span class="bar-tag">Legacy</span><div class="bar-track"><div class="bar-fill bar-muted" style="width: 100%"></div></div><span class="bar-num">Full re-run</span></div>
+                  <div class="bar-line"><span class="bar-tag">TranIT</span><div class="bar-track"><div class="bar-fill bar-accent" style="width: 2%"></div></div><span class="bar-num">21.3 ms hit</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Vision Storyboard -->
+            <div class="bench-panel" id="bench-vision" hidden>
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Images sent per 30-cue batch</span>
+                  <span class="mono-accent">30× fewer images</span>
+                </div>
+                <div class="bar-pair">
+                  <div class="bar-line"><span class="bar-tag">Per-cue</span><div class="bar-track"><div class="bar-fill bar-muted" style="width: 100%"></div></div><span class="bar-num">30 images</span></div>
+                  <div class="bar-line"><span class="bar-tag">Storyboard</span><div class="bar-track"><div class="bar-fill bar-accent" style="width: 3.4%"></div></div><span class="bar-num">1 sheet · 6 tiles</span></div>
+                </div>
+              </div>
+
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Measured vision prompt payload (3 labeled tiles)</span>
+                  <span class="mono-accent">~22× fewer vision tok</span>
+                </div>
+                <div class="bar-pair">
+                  <div class="bar-line"><span class="bar-tag">Separate</span><div class="bar-track"><div class="bar-fill bar-muted" style="width: 100%"></div></div><span class="bar-num">~6,000 tok</span></div>
+                  <div class="bar-line"><span class="bar-tag">Contact sheet</span><div class="bar-track"><div class="bar-fill bar-accent" style="width: 4.6%"></div></div><span class="bar-num">278 tok</span></div>
+                </div>
+              </div>
+
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Text-only subtitle runs</span>
+                  <span class="mono-accent">0 vision cost</span>
+                </div>
+                <p class="card-copy">Video is optional. When no MP4 or MKV is attached, TranIT runs in pure text mode with zero FFmpeg or vision token overhead.</p>
+              </div>
+            </div>
+
+            <!-- Panel 3: Large-Series Scaling -->
+            <div class="bench-panel" id="bench-scaling" hidden>
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Glossary prompt payload on a 100-character series</span>
+                  <span class="mono-accent">&gt;80% smaller</span>
+                </div>
+                <div class="bar-pair">
+                  <div class="bar-line"><span class="bar-tag">Full vault</span><div class="bar-track"><div class="bar-fill bar-muted" style="width: 100%"></div></div><span class="bar-num">100 entries</span></div>
+                  <div class="bar-line"><span class="bar-tag">Ep subset</span><div class="bar-track"><div class="bar-fill bar-accent" style="width: 16%"></div></div><span class="bar-num">Active cast</span></div>
+                </div>
+              </div>
+
+              <div class="bench-row">
+                <div class="bench-row-head">
+                  <span>Cross-episode cache stability</span>
+                  <span class="mono-accent">Episode-scoped</span>
+                </div>
+                <p class="card-copy">Each episode hashes only the locked canonical spellings that appear in that episode, so introducing 12 new characters in Episode 8 never invalidates Episode 1 through Episode 7.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="bench-aside">
+            <h3 class="aside-title">Key figures</h3>
+            <div class="aside-metric">
+              <span class="aside-label">Input token reduction</span>
+              <span class="aside-figure kpi-accent">97.9%</span>
+              <span class="mono-muted">Legacy vs. TranIT 620-cue ep</span>
+            </div>
+            <div class="aside-metric">
+              <span class="aside-label">Output token reduction</span>
+              <span class="aside-figure">96.9%</span>
+              <span class="mono-muted">893 → 27 tok/cue avg</span>
+            </div>
+            <div class="aside-metric">
+              <span class="aside-label">Pronoun consistency</span>
+              <span class="aside-figure">28/28</span>
+              <span class="mono-muted">5-char Ep 1–2 shift verified</span>
+            </div>
+            <div class="aside-metric">
+              <span class="aside-label">Standalone package</span>
+              <span class="aside-figure">30.3 MB</span>
+              <span class="mono-muted">No Python install required</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Download -->
+    <section id="download" class="section section-raised">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Download TranIT</h2>
+            <p class="section-sub">Self-contained Windows desktop packages with native WebView2 window and CLI included. No Python runtime required</p>
+          </div>
+          <span class="mono-muted">04 · v1.0.0 · Windows x64</span>
+        </div>
+
+        <div class="dl-grid">
+          <!-- Installer Card -->
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <h3 class="card-title">Windows installer</h3>
+                <div class="dl-meta"><code>TranIT-Setup-1.0.0-x64.exe</code> · 35.2 MB</div>
+              </div>
+              <span class="mono-muted">Recommended</span>
+            </div>
+
+            <ul class="dl-list">
+              <li>Instant launch with no temporary extraction delay</li>
+              <li>Installs both <code>TranIT.exe</code> desktop app and <code>TranIT-cli.exe</code></li>
+              <li>Per-user install without admin prompt, plus standard uninstaller</li>
+              <li>Stores config and glossaries in <code>%LOCALAPPDATA%\TranIT</code></li>
+            </ul>
+
+            <a class="btn-primary btn-full" href="https://github.com/PHK00/TranIT/releases/download/v1.0.0/TranIT-Setup-1.0.0-x64.exe">Download TranIT-Setup-1.0.0-x64.exe</a>
+
+            <div class="hash-bar">
+              <span class="hash-label">SHA-256</span>
+              <code class="hash-val" id="hash-setup">2626879986E9EA4E8F9AF8679A0122A8D46FCD21E43DEC84A865259196F90CAB</code>
+              <button type="button" class="copy-btn" data-copy="hash-setup">Copy</button>
+            </div>
+          </article>
+
+          <!-- Portable Card -->
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <h3 class="card-title">Portable single-file</h3>
+                <div class="dl-meta"><code>TranIT-1.0.0-portable-x64.exe</code> · 30.3 MB</div>
+              </div>
+              <span class="mono-muted">No install</span>
+            </div>
+
+            <ul class="dl-list">
+              <li>Single self-contained executable — drop anywhere and run</li>
+              <li>No installer, registry entries, or admin rights needed</li>
+              <li>Keeps keys, glossaries, and outputs in <code>TranIT_data\</code> beside the EXE</li>
+              <li>Also available as fast-boot folder <a class="inline-link" href="https://github.com/PHK00/TranIT/releases/download/v1.0.0/TranIT-1.0.0-portable-x64.zip">TranIT-1.0.0-portable-x64.zip</a> (40.8 MB)</li>
+            </ul>
+
+            <a class="btn-secondary btn-full" href="https://github.com/PHK00/TranIT/releases/download/v1.0.0/TranIT-1.0.0-portable-x64.exe">Download TranIT-1.0.0-portable-x64.exe</a>
+
+            <div class="hash-bar">
+              <span class="hash-label">SHA-256</span>
+              <code class="hash-val" id="hash-portable">969F0C37A214947C76DDDA5859F2E27FCF35395A539C034631C670FD4B989517</code>
+              <button type="button" class="copy-btn" data-copy="hash-portable">Copy</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="specs-row">
+          <div class="spec-panel">
+            <h3 class="card-title">System requirements</h3>
+            <dl class="kv-list">
+              <div class="kv-row"><dt>OS</dt><dd>Windows 10 or Windows 11 (64-bit)</dd></div>
+              <div class="kv-row"><dt>Window runtime</dt><dd>Microsoft Edge WebView2 (pre-installed on Windows 10/11)</dd></div>
+              <div class="kv-row"><dt>API provider</dt><dd>Any OpenAI-compatible endpoint (Gemini, OpenAI, OpenRouter, local)</dd></div>
+              <div class="kv-row"><dt>Optional video</dt><dd>FFmpeg on PATH only if using video storyboard vision mode</dd></div>
+              <div class="kv-row"><dt>Data folder</dt><dd><code>%LOCALAPPDATA%\TranIT</code> or <code>TranIT_data\</code> in portable mode</dd></div>
+            </dl>
+          </div>
+
+          <div class="spec-panel">
+            <h3 class="card-title">Command-line usage</h3>
+            <pre class="code-box"><code># Launch desktop workbench in portable mode
+TranIT.exe --portable
+
+# Translate one episode with locked glossary
+TranIT-cli.exe translate "Show Ep 1.srt" --lang Burmese --source-lang ko
+
+# Translate a full series folder sequentially
+TranIT-cli.exe batch "D:\Shows\MySeries" --lang Burmese</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="assets/icon.png" width="20" height="20" alt="TranIT mascot">
+        <span class="footer-name">TranIT</span>
+        <span class="mono-muted">Windows LLM subtitle workbench</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/PHK00/TranIT" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/PHK00/TranIT/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="#download">Checksums</a>
+        <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop by @heydamir</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
