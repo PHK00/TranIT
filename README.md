@@ -1,6 +1,32 @@
-# TranIT
+<p align="center">
+  <img src="packaging/TranIT.png" width="84" height="84" alt="TranIT mascot icon">
+</p>
 
-A standalone desktop workbench and CLI for translating TV drama, anime, and series subtitles (`SRT`, `VTT`, `ASS/SSA`) with OpenAI-compatible LLMs — built for ~95% lower API cost, cross-episode name & pronoun consistency across any target language, and strict user-rule adherence.
+<h1 align="center">TranIT</h1>
+
+<p align="center">
+  A standalone desktop workbench and CLI for translating TV drama, anime, and series subtitles (<code>SRT</code>, <code>VTT</code>, <code>ASS/SSA</code>) with OpenAI-compatible LLMs — built for ~95% lower API cost, cross-episode name &amp; pronoun consistency across any target language, and strict user-rule adherence.
+</p>
+
+<p align="center">
+  <a href="https://github.com/PHK00/TranIT/releases/latest"><strong>Download Windows Installer &amp; Portable EXE (v1.0.0)</strong></a>
+</p>
+
+![TranIT Translate Workbench — Cue Spotting Sheet](docs/screenshots/translate.png)
+
+---
+
+## Interface Overview
+
+### Locked Cross-Episode Glossary & Pronouns
+Lock character, place, faction, title, and term spellings plus gender, self-pronouns, polite particles, and directional speaker-to-listener rules across every episode of a series.
+
+![TranIT Glossary and Pronouns](docs/screenshots/glossary.png)
+
+### Live Token, Prompt-Cache & Cost Telemetry
+Track real API calls, cached vs. uncached input tokens, model shares, and measured cost savings from the built-in usage log.
+
+![TranIT Usage and Cost Telemetry](docs/screenshots/usage.png)
 
 ---
 
